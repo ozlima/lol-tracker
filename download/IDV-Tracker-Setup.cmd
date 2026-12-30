@@ -14,8 +14,9 @@ shift
 goto parseArgs
 
 :argsDone
+rem definido FORA do bloco: dentro de ( ) o cmd expande %IDV_RELAUNCH% antes do set (ficava vazio)
+set "IDV_RELAUNCH=%TEMP%\IDV-Tracker-Setup-local.cmd"
 if "%IDV_DEBUG%"=="0" if "%IDV_INNER%"=="0" (
-    set "IDV_RELAUNCH=%TEMP%\IDV-Tracker-Setup-local.cmd"
     >> "%IDV_LAUNCHER_LOG%" echo [%date% %time%] Stage 1: copiando "%~f0" para "%IDV_RELAUNCH%"
     copy /Y "%~f0" "%IDV_RELAUNCH%" >nul 2>&1
     if errorlevel 1 (

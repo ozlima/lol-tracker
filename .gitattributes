@@ -1,0 +1,3 @@
+# scripts do Windows: guardar com CRLF (o raw do GitHub serve como está; cmd com LF quebra goto/call)
+*.cmd -text
+*.bat -text
