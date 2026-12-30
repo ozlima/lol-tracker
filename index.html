@@ -69,6 +69,15 @@
     .hero h1 { font-size: clamp(1.8rem, 5vw, 3rem); color: #e6edf3; font-weight: 700; margin-bottom: 1rem; }
     .hero p  { font-size: 1.05rem; color: #8b949e; max-width: 560px; margin: 0 auto 2rem; }
     .hero-btns { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; }
+    .tracker-dl { margin-top: 1.1rem; display: flex; flex-direction: column; align-items: center; gap: 0.45rem; }
+    .cta-dl {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: #161b22; color: #e6edf3; border: 1px solid #30363d;
+      padding: 0.6rem 1.4rem; border-radius: 6px; font-size: 0.92rem;
+      text-decoration: none; font-weight: 500; transition: border-color 0.15s, background 0.15s;
+    }
+    .cta-dl:hover { border-color: #58a6ff; background: #1c2330; }
+    .tracker-dl p { font-size: 0.8rem; color: #8b949e; max-width: 520px; text-align: center; }
     .hero .cta {
       display: inline-block; background: #1f6feb; color: #fff;
       padding: 0.65rem 1.6rem; border-radius: 6px; font-size: 0.95rem;
@@ -252,6 +261,12 @@
     </a>
     <a href="privacy.html" class="cta" data-i18n="btn_privacy">View Privacy Policy</a>
   </div>
+  <div class="tracker-dl">
+    <a href="download/IDV-Tracker-Setup.cmd" download class="cta-dl">
+      <span data-i18n="btn_download">&#11015; Download IDV-Tracker (Windows)</span>
+    </a>
+    <p data-i18n="download_hint">Optional live-match agent: run <b>IDV-Tracker-Setup.cmd</b> and keep it open while you play. If Windows warns about the file, click &ldquo;More info&rdquo; &rarr; &ldquo;Run anyway&rdquo;.</p>
+  </div>
   <img id="heroBanner" class="hero-banner lang-banner" src="banner-en.png" alt="LoL Tracker bot preview">
 </section>
 
@@ -414,6 +429,8 @@
       hero_h1: "Track your ranked journey<br>with your community",
       hero_p: "Automatic match notifications, leaderboards, AI-assisted analysis, and head-to-head matchups &ndash; all inside your Discord server.",
       btn_add_server: "Add to your server",
+      btn_download: "&#11015; Download IDV-Tracker (Windows)",
+      download_hint: "Optional live-match agent: run <b>IDV-Tracker-Setup.cmd</b> and keep it open while you play. If Windows warns about the file, click &ldquo;More info&rdquo; &rarr; &ldquo;Run anyway&rdquo;.",
       btn_privacy: "View Privacy Policy",
       feat1_title: "Match Notifications",
       feat1_desc: "Automatic results after every ranked game &ndash; champion, KDA, CS, LP change, and division promotions.",
@@ -498,6 +515,8 @@
       hero_h1: "Acompanhe sua jornada ranqueada<br>com sua comunidade",
       hero_p: "Notifica&ccedil;&otilde;es autom&aacute;ticas de partidas, ranking do servidor, an&aacute;lise com IA e confrontos diretos &ndash; tudo dentro do seu servidor no Discord.",
       btn_add_server: "Adicionar ao seu servidor",
+      btn_download: "&#11015; Baixar IDV-Tracker (Windows)",
+      download_hint: "Agente opcional para a partida ao vivo: rode o <b>IDV-Tracker-Setup.cmd</b> e deixe aberto enquanto joga. Se o Windows avisar sobre o arquivo, clique em &ldquo;Mais informa&ccedil;&otilde;es&rdquo; &rarr; &ldquo;Executar assim mesmo&rdquo;.",
       btn_privacy: "Ver Pol&iacute;tica de Privacidade",
       feat1_title: "Notifica&ccedil;&otilde;es de Partidas",
       feat1_desc: "Resultados autom&aacute;ticos ap&oacute;s cada partida ranqueada &ndash; campe&atilde;o, KDA, CS, varia&ccedil;&atilde;o de LP e promo&ccedil;&otilde;es.",
