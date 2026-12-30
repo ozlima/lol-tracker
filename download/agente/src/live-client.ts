@@ -61,6 +61,8 @@ export interface LiveGameEvent {
   Recipient?:   string
   TurretKilled?: string
   InhibKilled?:  string
+  InhibRespawningSoon?: string
+  InhibRespawned?: string
   AcingTeam?:   string
   Acer?:        string
   Result?:      string

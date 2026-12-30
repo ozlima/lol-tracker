@@ -299,7 +299,7 @@ async function startGameTracking() {
   await sendGameUpdate("game_start")
 
   // Kill/objetivo + item changes a cada 5s
-  eventPollInterval = setInterval(pollGameEvents, 5_000)
+  eventPollInterval = setInterval(pollGameEvents, 1_000)   // 1 s: narração com menos atraso (API local do jogo)
 
   // Stats completas a cada 30s
   updateInterval = setInterval(() => sendGameUpdate("game_update"), 30_000)
@@ -444,6 +444,7 @@ async function sendGameUpdate(type: "game_start" | "game_update") {
       wardScore,
       gold, level,
       maxHp: Math.round(apStats?.maxHealth ?? 0),
+      currentHp: Math.round(apStats?.health ?? 0),
       killParticipation: kp,
       abilities: {
         Q: ap.abilities?.Q?.abilityLevel ?? 0,
@@ -470,6 +471,8 @@ async function sendGameUpdate(type: "game_start" | "game_update") {
       cs:           p.scores?.creepScore ?? 0,
       wardScore:    p.scores?.wardScore  ?? 0,
       items:        p.items?.map(i => i.displayName) ?? [],
+      respawnTimer: Math.round(p.respawnTimer ?? 0),
+      position:     p.position ?? "",
     })),
   })
 }
@@ -480,7 +483,18 @@ function matchesMe(summonerName: string): boolean {
   return summonerName.split('#')[0].toLowerCase() === myGameName.toLowerCase()
 }
 
+let pollingEvents = false
 async function pollGameEvents() {
+  if (!myPuuid || pollingEvents) return     // leitura anterior ainda publicando: não sobrepõe
+  pollingEvents = true
+  try {
+    await pollGameEventsOnce()
+  } finally {
+    pollingEvents = false
+  }
+}
+
+async function pollGameEventsOnce() {
   if (!myPuuid) return
 
   const data = await getAllGameData()
@@ -506,8 +520,8 @@ async function pollGameEvents() {
 
   lastEventId = Math.max(...newEvents.map(e => e.EventID))
   for (const ev of newEvents) {
+    await processGameEvent(ev)     // o evento útil (abate, objetivo) primeiro: é o que a narração usa
     await publishRawLolEvent(ev)
-    await processGameEvent(ev)
   }
 }
 
@@ -612,10 +626,25 @@ async function processGameEvent(ev: LiveGameEvent) {
       })
       break
 
+    case "InhibKilled":        // nome real na Live Client API
     case "InhibitorKilled":
       await publishEvent(myPuuid, "objective", {
         type:      "inhibitor",
         killer:    ev.KillerName,
+        inhib:     ev.InhibKilled,
+        // "Barracks_T1_L1": T1 = inibidor do time ORDER (azul), T2 = CHAOS (vermelho)
+        inhibTeam: /_T1_/.test(ev.InhibKilled ?? "") ? "ORDER" : /_T2_/.test(ev.InhibKilled ?? "") ? "CHAOS" : "",
+        eventTime: ev.EventTime,
+      })
+      break
+
+    case "InhibRespawningSoon":
+    case "InhibRespawned":
+      await publishEvent(myPuuid, "objective", {
+        type:      ev.EventName === "InhibRespawned" ? "inhib_respawned" : "inhib_respawn_soon",
+        inhib:     ev.InhibRespawningSoon ?? ev.InhibRespawned,
+        inhibTeam: /_T1_/.test(String(ev.InhibRespawningSoon ?? ev.InhibRespawned ?? "")) ? "ORDER"
+                 : /_T2_/.test(String(ev.InhibRespawningSoon ?? ev.InhibRespawned ?? "")) ? "CHAOS" : "",
         eventTime: ev.EventTime,
       })
       break
@@ -803,6 +832,8 @@ function applyZipCodeUpdate(remoteSha: string, isUnderPM2: boolean): boolean {
 
 async function checkForCodeUpdate(isUnderPM2: boolean) {
   if (codeUpdateInProgress) return
+  // nunca se atualiza (e reinicia) no meio da seleção ou da partida: espera ela acabar
+  if (["ChampSelect", "GameStart", "InProgress", "Reconnect"].includes(currentPhase)) return
 
   if (!isGitCheckout()) {
     const remoteSha = await getRemoteCommitSha()
