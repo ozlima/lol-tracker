@@ -5,7 +5,7 @@ Dim shell, tempDir, setupPath, url, cmd
 Set shell = CreateObject("WScript.Shell")
 tempDir = shell.ExpandEnvironmentStrings("%TEMP%")
 setupPath = tempDir & "\IDV-Tracker-Setup.cmd"
-url = "https://ozlima.github.io/lol-tracker/download/IDV-Tracker-Setup.cmd"
+url = "https://raw.githubusercontent.com/ozlima/lol-tracker/master/download/IDV-Tracker-Setup.cmd"
 
 cmd = "powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -Command " & _
       Chr(34) & "$ErrorActionPreference='Stop'; " & _

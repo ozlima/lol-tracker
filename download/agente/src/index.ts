@@ -23,7 +23,7 @@ function readGitCommit(): string {
 const AGENT_VERSION = readGitCommit()
 // o repositório é privado: instalação e atualização vêm do espelho público no GitHub Pages do lol-tracker
 // (gerado por scripts/publicar_site.py — sem setup_db.mjs, certificados nem scripts internos)
-const AGENT_SITE = "https://ozlima.github.io/lol-tracker/download/agente"
+const AGENT_SITE = "https://raw.githubusercontent.com/ozlima/lol-tracker/master/download/agente"
 
 let champMap: Map<number, string> | null = null
 let champMapLastAttempt = 0

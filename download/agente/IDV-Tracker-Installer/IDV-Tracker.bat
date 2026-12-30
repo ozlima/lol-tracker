@@ -3,7 +3,7 @@ setlocal
 
 set "SUPABASE_URL=https://tninlfmhruccphpncahs.supabase.co"
 set "SUPABASE_ANON_KEY=sb_publishable_ILxcIFs_94-MnEc-AuDVVg_i8P0Eb1D"
-set "SITE=https://ozlima.github.io/lol-tracker/download/agente"
+set "SITE=https://raw.githubusercontent.com/ozlima/lol-tracker/master/download/agente"
 set "REPO_ZIP=%SITE%/idv-lol-agent.zip"
 
 set "BOOT_DIR=%~dp0"
